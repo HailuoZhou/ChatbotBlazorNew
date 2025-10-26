@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36109.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChatbotBlazorNew", "ChatbotBlazorNew\ChatbotBlazorNew.csproj", "{AFE45197-4958-4D37-8CE0-2CCE0986104C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AFE45197-4958-4D37-8CE0-2CCE0986104C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFE45197-4958-4D37-8CE0-2CCE0986104C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFE45197-4958-4D37-8CE0-2CCE0986104C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFE45197-4958-4D37-8CE0-2CCE0986104C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {18D5003A-BA1C-479A-B099-F93602701F68}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,75 @@
+﻿@page "/chatbot"
+@using ChatbotBlazorNew.Models
+@using System
+@using Microsoft.AspNetCore.Components.Forms
+<h3>Healthcare Account Chatbot</h3>
+@inject IJSRuntime JSRuntime
+@rendermode InteractiveServer
+
+<div class="row p-2">
+    <div class="card shadow-sm mb-3">
+        <div class="card-body d-flex align-items-center p-2">
+            <div class="rounded-circle bg-dark-subtle text-center d-flex align-items-center justify-content-center"
+                 style="width:40px;height:40px;">
+                <span class="bi fs-2 bi-robot"></span>
+            </div>
+            <div class="ms-2">I'm here to help you regarding any questions for FSA, HRA, HSA</div>
+        </div>
+    </div>
+</div>
+
+<div id="scrollbox">
+    @foreach (var item in messages)
+    {
+         <div class="row p-2">
+            <div class="col-1 rounded-circle bg-dark-subtle text-center m-2 p-0"
+                 style="width:50px;height:50px;">
+                <span class="bi fs-2 @(item.IsRequest ? "bi-person-fill" : "bi-robot")"></span>
+            </div>
+            <div class="col-11 rounded p-3 shadow-sm @(item.IsRequest ? "text-bg-primary" : "text-bg-light")">
+                @if (item.IsRequest)
+                {
+                    @item.Body
+                }
+                else
+                {
+                    @item.Body
+                }
+            </div>
+            
+        </div> 
+    }
+</div>
+<hr />
+
+<EditForm Model="@chatInput" OnValidSubmit="SendMessage">
+    <div class="mb-2 d-flex justify-content-center">
+        <InputRadioGroup TValue="BenefitType" @bind-Value="chatInput.BenefitType">
+            @foreach (var benefit in Enum.GetValues(typeof(BenefitType)).Cast<BenefitType>())
+            {
+                <div class="form-check form-check-inline">
+                    <InputRadio TValue="BenefitType" class="form-check-input" Value="@benefit" />
+                    <label class="form-check-label">@benefit</label>
+                </div>
+            }
+        </InputRadioGroup>
+    </div>
+    <div class="input-group">
+        <button class="btn btn-primary" type="button" @onclick="ClearChat"> 
+            <span class="bi bi-eraser"></span>
+        </button>
+        <textarea rows="2" class="form-control" placeholder="Ask your question...." @bind="@chatInput.Text"></textarea>
+        <button class="btn btn-primary" type="submit">Send</button>
+    </div>
+</EditForm>
+
+
+@* <div class="sticky-bottom w-50 p-3 rounded mx-auto">  
+<div class="input-group">
+    <button class="btn btn-primary" @onclick="ClearChat">
+        <span class="bi bi-eraser"></span>
+    </button>
+    <textarea rows="2" class="form-control" placeholder="Ask your question...." @bind="@chatInput.Text"></textarea>
+    <button class="btn btn-primary" @onclick="SendMessage">Send</button>
+</div>
+</div> *@
